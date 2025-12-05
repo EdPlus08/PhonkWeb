@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Phonk EdPlus</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- VIDEO DE FONDO -->
+  <video autoplay muted loop playsinline id="bgVideo" class="bg-video">
+    <source src="bg-video.mp4" type="video/mp4" />
+  </video>
+
+  <!-- CAPA OSCURA -->
+  <div class="bg-overlay"></div>
+
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-mark">PE</span>
+        <span class="logo-text">Phonk EdPlus</span>
+      </div>
+      <p class="subtitle">
+        Descarga tu phonk favorito en un solo lugar.
+      </p>
+
+      <div class="header-actions">
+        <button id="loginBtn" class="header-btn">Iniciar sesión</button>
+        <button id="logoutBtn" class="header-btn header-btn-secondary" style="display:none;">
+          Cerrar sesión
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- SECCIÓN DE SUBIR -->
+      <section class="card upload-card" id="uploadSection">
+        <h2>Subir nuevo tema</h2>
+        <form id="uploadForm">
+          <div class="field">
+            <label for="title">Título del tema</label>
+            <input
+              id="title"
+              name="title"
+              type="text"
+              placeholder="Midnight Drift"
+            />
+          </div>
+
+          <div class="field">
+            <label for="artist">Artista / Producer</label>
+            <input
+              id="artist"
+              name="artist"
+              type="text"
+              placeholder="Tu nombre artístico"
+            />
+          </div>
+
+          <div class="field">
+            <label for="track">Archivo de audio</label>
+            <input
+              id="track"
+              name="track"
+              type="file"
+              accept="audio/*"
+              required
+            />
+          </div>
+
+          <p class="hint">
+            Tamaño máximo: ~50 MB.
+          </p>
+
+          <button type="submit" id="uploadButton">Subir tema</button>
+          <div id="uploadStatus" class="status"></div>
+        </form>
+      </section>
+
+      <!-- SECCIÓN DE LISTA -->
+      <section class="card list-card" id="listSection">
+        <!-- 🔍 BARRA DE BÚSQUEDA -->
+        <div class="search-bar">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Buscar phonk por título o artista..."
+          />
+        </div>
+
+        <div class="list-header">
+          <h2>Temas subidos</h2>
+          <span id="trackCount" class="badge">0 temas</span>
+        </div>
+
+        <div id="trackList" class="track-list">
+          <!-- Se rellena con JS -->
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Hecho por EdPlusPhonk. ✦</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Login admin Phonk</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body style="background:#020617; color:#f9fafb; font-family:sans-serif;">
+  <div class="app" style="max-width:420px;">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-mark">PH</span>
+        <span class="logo-text">Login admin</span>
+      </div>
+      <p class="subtitle">Solo el admin puede subir y borrar temas.</p>
+    </header>
+
+    <main class="card" style="margin-top:8px;">
+      <h2>Iniciar sesión</h2>
+      <form id="loginForm">
+        <div class="field">
+          <label for="user">Usuario</label>
+          <input id="user" type="text" required />
+        </div>
+        <div class="field">
+          <label for="pass">Contraseña</label>
+          <input id="pass" type="password" required />
+        </div>
+        <button type="submit">Entrar</button>
+        <div id="loginStatus" class="status"></div>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    const statusEl = document.getElementById('loginStatus');
+
+    function setLoginStatus(msg, type='') {
+      statusEl.textContent = msg;
+      statusEl.className = 'status';
+      if (type) statusEl.classList.add(type);
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('user').value;
+      const password = document.getElementById('pass').value;
+
+      setLoginStatus('Comprobando...', '');
+
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+
+        const data = await res.json();
+        if (!res.ok || !data.token) {
+          throw new Error(data.error || 'Credenciales incorrectas');
+        }
+
+        localStorage.setItem('token', data.token);
+        setLoginStatus('Login correcto, redirigiendo...', 'success');
+        setTimeout(() => {
+          window.location.href = '/';
+        }, 600);
+      } catch (err) {
+        console.error(err);
+        setLoginStatus(err.message || 'Error al iniciar sesión', 'error');
+      }
+    });
+  </script>
+</body>
+</html>
